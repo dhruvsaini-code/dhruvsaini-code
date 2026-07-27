@@ -431,5 +431,48 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+name: Generate GitHub Metrics
 
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # refreshes every 6 hours
+  workflow_dispatch:         # allows manual trigger from the Actions tab
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: dhruvsaini-code
+          template: classic
+          base: header, activity, community, repositories, metadata
+          config_timezone: Asia/Kolkata
+
+          plugin_languages: yes
+          plugin_languages_analysis_timeout: 15
+          plugin_languages_categories: markup, programming
+          plugin_languages_recent_categories: markup, programming
+          plugin_languages_recent_load: 300
+          plugin_languages_recent_days: 14
+          plugin_languages_threshold: 0%
+          plugin_languages_details: bytes-size
+
+          plugin_habits: yes
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_days: 14
+          plugin_habits_from: 100
+
+          plugin_achievements: yes
+          plugin_achievements_threshold: C
+
+          plugin_stars: yes
+          plugin_stars_limit: 4
+
+          output_action: commit
+          committer_message: "chore(metrics): update dynamic metrics"
       
