@@ -406,3 +406,30 @@ flowchart TD
 **Thank you for scrolling this far — let's build something intelligent together. 🚀**
 
 </div>
+name: Generate Contribution Snake
+
+on:
+  schedule:
+    - cron: "0 0 * * *"    # runs daily at midnight UTC
+  workflow_dispatch:        # allows manual trigger from the Actions tab
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate-snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate snake animation
+        uses: Platane/snk@v3
+        id: snake-gif
+        with:
+          github_user_name: dhruvsaini-code
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      
